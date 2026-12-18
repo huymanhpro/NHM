@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site not found · GitHub Pages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        }
+
+        /* --- PHẦN 1: GIAO DIỆN GIẢ LỖI 404 GITHUB --- */
+        #fake-404 {
+            background-color: #f1f1f1;
+            color: rgba(0, 0, 0, 0.5);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        #fake-404 h1 {
+            font-size: 60px;
+            font-weight: 100;
+            color: #000;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        #fake-404 .subtitle {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(0, 0, 0, 0.6);
+            margin-bottom: 20px;
+        }
+
+        #fake-404 p {
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 520px;
+            margin-bottom: 30px;
+        }
+
+        #fake-404 a {
+            color: #4183c4;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .footer-links span {
+            margin: 0 8px;
+        }
+
+        .gh-logo {
+            fill: #ccc;
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Hiệu ứng nhiễu sóng (Glitch) trước khi chuyển cảnh */
+        .glitch-active {
+            animation: glitchShake 0.4s infinite;
+            filter: invert(1) hue-rotate(180deg);
+        }
+
+        @keyframes glitchShake {
+            0% { transform: translate(0, 0) skew(0deg); }
+            20% { transform: translate(-10px, 5px) skew(5deg); }
+            40% { transform: translate(10px, -5px) skew(-5deg); }
+            60% { transform: translate(-5px, -10px) skew(3deg); }
+            80% { transform: translate(5px, 10px) skew(-3deg); }
+            100% { transform: translate(0, 0) skew(0deg); }
+        }
+
+        /* --- PHẦN 2: GIAO DIỆN HACKER --- */
+        #hacker-screen {
+            display: none;
+            background-color: #000;
+            color: #00ff41;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        #matrix-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.35;
+            z-index: 1;
+        }
+
+        #terminal {
+            position: relative;
+            z-index: 2;
+            padding: 25px;
+            height: 100%;
+            overflow-y: auto;
+            font-size: clamp(13px, 2vw, 16px);
+            line-height: 1.5;
+            text-shadow: 0 0 8px #00ff41;
+        }
+
+        .log-warn { color: #ff3333; text-shadow: 0 0 8px #ff3333; font-weight: bold; }
+        .log-info { color: #00e5ff; text-shadow: 0 0 8px #00e5ff; }
+
+        /* --- PHẦN 3: THÔNG BÁO BẢO VỆ THÀNH CÔNG --- */
+        #success-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            z-index: 20;
+            background: rgba(0, 15, 5, 0.92);
+            border: 2px solid #00ff41;
+            box-shadow: 0 0 40px rgba(0, 255, 65, 0.6), inset 0 0 20px rgba(0, 255, 65, 0.3);
+            padding: 35px 45px;
+            border-radius: 10px;
+            text-align: center;
+            color: #00ff41;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            width: 90%;
+            max-width: 500px;
+            animation: popIn 0.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            to { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .shield-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 15px #00ff41);
+        }
+
+        #success-modal h2 {
+            font-size: clamp(22px, 4vw, 28px);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px #00ff41;
+        }
+
+        #success-modal p {
+            color: #ccffda;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Màn hình giả lỗi 404 -->
+    <div id="fake-404">
+        <h1>404</h1>
+        <div class="subtitle">Ở đây không có trang GitHub Pages.</div>
+        <p>
+            Nếu bạn muốn xuất bản một trang, <a href="#">hãy đọc tài liệu hướng dẫn đầy đủ</a> để tìm hiểu cách thiết lập <strong>GitHub Pages</strong> cho kho lưu trữ, tổ chức hoặc tài khoản người dùng của bạn.
+        </p>
+        <div class="footer-links">
+            Trạng thái GitHub <span>—</span> @githubstatus
+        </div>
+        <svg class="gh-logo" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+    </div>
+
+    <!-- Màn hình Hacker -->
+    <div id="hacker-screen">
+        <canvas id="matrix-canvas"></canvas>
+        <div id="terminal"></div>
+    </div>
+
+    <!-- Khung thông báo thành công -->
+    <div id="success-modal">
+        <div class="shield-icon">🛡️</div>
+        <h2>ĐÃ BẢO VỆ THÀNH CÔNG</h2>
+        <p>Hệ thống tường lửa đã chặn đứng truy cập trái phép.<br>Dữ liệu và thiết bị của bạn hiện hoàn toàn an toàn.</p>
+    </div>
+
+    <script>
+        const fake404 = document.getElementById('fake-404');
+        const hackerScreen = document.getElementById('hacker-screen');
+        const terminal = document.getElementById('terminal');
+        const successModal = document.getElementById('success-modal');
+        let started = false;
+
+        // Kích hoạt khi bấm vào màn hình hoặc tự động sau 2.5 giây
+        fake404.addEventListener('click', startSequence);
+        setTimeout(startSequence, 2500);
+
+        function startSequence() {
+            if (started) return;
+            started = true;
+
+            // Bước 1: Nhiễu màn hình 404
+            fake404.classList.add('glitch-active');
+
+            setTimeout(() => {
+                fake404.style.display = 'none';
+                hackerScreen.style.display = 'block';
+                document.title = "SYSTEM OVERRIDE // SECURITY PROTOCOL";
+                startMatrix();
+                runHackerLogs();
+            }, 600);
+        }
+
+        // Hiệu ứng chữ rơi Matrix
+        function startMatrix() {
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            setInterval(() => {
+                ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "#00ff41";
+                ctx.font = fontSize + "px monospace";
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }, 35);
+        }
+
+        // Các dòng lệnh Hacker chạy liên tục
+        const logs = [
+            { text: "[!] CẢNH BÁO: Phát hiện kết nối lạ từ IP 192.168.1.104...", type: "log-warn" },
+            { text: "> Đang khởi chạy giao thức phòng vệ chủ động (AEGIS-V9)...", type: "" },
+            { text: "> Quét lỗ hổng hệ thống: 0x004F8A - 0x009B2C [HOÀN TẤT]", type: "" },
+            { text: "[!] Phát hiện mã độc cố gắng vượt tường lửa...", type: "log-warn" },
+            { text: "> Cô lập tiến trình độc hại: PID 8492 -> ĐÃ KHÓA", type: "log-info" },
+            { text: "> Mã hóa toàn bộ gói tin dữ liệu chuẩn AES-256-GCM...", type: "" },
+            { text: "> Truy vết nguồn tấn công: Blocked [100%]", type: "" },
+            { text: "> Kích hoạt lá chắn bảo mật đa lớp...", type: "log-info" },
+            { text: "> Kiểm tra tính toàn vẹn hệ thống: AN TOÀN TUYỆT ĐỐI.", type: "" },
+            { text: "[OK] HOÀN TẤT QUÁ TRÌNH BẢO VỆ.", type: "log-info" }
+        ];
+
+        function runHackerLogs() {
+            let index = 0;
+            const interval = setInterval(() => {
+                if (index < logs.length) {
+                    const p = document.createElement('div');
