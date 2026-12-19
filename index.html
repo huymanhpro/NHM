@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Santa Flight - DIEP PHI</title>
+  <title>Merry Christmas - DIEP PHI</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,89 +15,27 @@
     body {
       background-color: #0a0c12;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       font-family: 'Consolas', 'Courier New', monospace;
       overflow: hidden;
-      color: #f0f0f0;
-    }
-    .game-wrapper {
-      width: 100%;
-      max-width: 600px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background-color: #0a0c12;
-      box-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
     }
     canvas {
-      width: 100%;
-      height: auto;
-      max-height: 75vh;
-      display: block;
       background-color: #0a0c12;
-      border-bottom: 1px solid #2b3545;
-    }
-    .controls {
-      width: 100%;
-      height: 130px;
-      background-color: #0f131c;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 15px 20px;
-      gap: 20px;
-    }
-    .ctrl-btn {
-      flex: 1;
-      height: 100%;
-      background: #161d2b;
-      border: 2px solid #3c4c66;
-      border-radius: 12px;
-      color: #ffdc3c;
-      font-family: 'Consolas', monospace;
-      font-size: 20px;
-      font-weight: bold;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+      max-width: 100%;
+      max-height: 100vh;
+      display: block;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.08s, background 0.1s, border-color 0.1s;
-      touch-action: manipulation;
-    }
-    .ctrl-btn:active, .ctrl-btn.active {
-      background: #243147;
-      border-color: #ffdc3c;
-      transform: scale(0.96);
-    }
-    .ctrl-btn span {
-      font-size: 13px;
-      color: #a0b0c5;
-      font-weight: normal;
     }
   </style>
 </head>
 <body>
-  <div class="game-wrapper">
-    <canvas id="gameCanvas" width="600" height="650"></canvas>
-    <div class="controls">
-      <button class="ctrl-btn" id="btnUp">
-        ▲ BAY LÊN
-        <span>(Giữ hoặc phím ↑)</span>
-      </button>
-      <button class="ctrl-btn" id="btnDown">
-        ▼ HẠ XUỐNG
-        <span>(Giữ hoặc phím ↓)</span>
-      </button>
-    </div>
-  </div>
+  <canvas id="sceneCanvas" width="600" height="800"></canvas>
 
   <script>
-    const canvas = document.getElementById("gameCanvas");
+    const canvas = document.getElementById("sceneCanvas");
     const ctx = canvas.getContext("2d");
     const WIDTH = canvas.width;
     const HEIGHT = canvas.height;
@@ -115,28 +53,16 @@
       GRAY: "#6e7882"
     };
 
-    // Bầu trời sao
-    const stars = Array.from({ length: 140 }, () => ({
+    const stars = Array.from({ length: 180 }, () => ({
       x: Math.random() * WIDTH,
-      y: Math.random() * 560,
-      speed: 0.4 + Math.random() * 1.2,
+      y: Math.random() * 680,
       char: ['.', '*', '+'][Math.floor(Math.random() * 3)]
     }));
 
-    // Trạng thái game
-    let santaY = 260;
-    const santaX = 65;
-    let moveUp = false;
-    let moveDown = false;
-    let isGameOver = false;
-    let score = 0;
-    let highScore = 0;
-    let hillScroll = 0;
-    let frameCount = 0;
-
     let diepPhiTrails = [];
     let sparkles = [];
-    let obstacles = [];
+    let fireworks = [];
+    let presents = [];
 
     function drawText(text, x, y, color, font = "bold 11px Consolas, monospace") {
       ctx.font = font;
@@ -145,13 +71,13 @@
     }
 
     function drawMoon() {
-      const mx = 460, my = 110, r = 52;
+      const mx = 440, my = 130, r = 56;
       for (let y = my - r; y < my + r; y += 7) {
         for (let x = mx - r; x < mx + r; x += 6) {
           const dist = Math.hypot(x - mx, y - my);
           if (dist <= r) {
             const noise = Math.sin(x * 0.15) * Math.cos(y * 0.15);
-            const char = dist < r - 10 && noise > -0.3 ? "#" : (dist < r - 4 ? "@" : ":");
+            const char = dist < r - 12 && noise > -0.3 ? "#" : (dist < r - 5 ? "@" : ":");
             const col = char === "#" ? "#f5f5e1" : "#bebeaf";
             drawText(char, x, y, col);
           }
@@ -161,8 +87,7 @@
 
     function drawHills() {
       for (let x = 0; x < WIDTH; x += 8) {
-        const wx = x + hillScroll;
-        const h = 575 + Math.sin(wx * 0.012 + 1.5) * 32 + Math.cos(wx * 0.025) * 16;
+        const h = 680 + Math.sin(x * 0.012 + 1.5) * 35 + Math.cos(x * 0.025) * 18;
         for (let y = Math.floor(h); y < HEIGHT; y += 9) {
           const char = y < h + 10 ? "^" : ".";
           const col = y < h + 10 ? "#465f6e" : "#2d3c4b";
@@ -172,7 +97,6 @@
     }
 
     function drawSantaAndReindeer(sx, sy, t) {
-      // Xe trượt tuyết
       const sleighArt = [
         ["      .---.          ", COLORS.RED],
         ["   _./     \\._       ", COLORS.RED],
@@ -182,7 +106,6 @@
       ];
       sleighArt.forEach(([line, col], i) => drawText(line, sx, sy + i * 11, col));
 
-      // Ông già Noel
       const santaArt = [
         ["     _.-.      ", COLORS.RED],
         ["    (    )     ", COLORS.WHITE],
@@ -192,20 +115,18 @@
       ];
       santaArt.forEach(([line, col], i) => drawText(line, sx + 22, sy - 38 + i * 10, col));
 
-      // Dây cương
-      const waveY = Math.sin(t * 7) * 3;
+      const waveY = Math.sin(t * 6) * 3;
       ctx.strokeStyle = COLORS.YELLOW;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(sx + 105, sy + 12);
-      ctx.lineTo(sx + 165, sy + 2 + waveY);
+      ctx.lineTo(sx + 175, sy + 2 + waveY);
       ctx.moveTo(sx + 105, sy + 17);
-      ctx.lineTo(sx + 230, sy - 8 - waveY);
+      ctx.lineTo(sx + 250, sy - 8 - waveY);
       ctx.stroke();
 
-      // Tuần lộc
-      [155, 225].forEach((offsetX, idx) => {
-        const dy = sy - 15 + Math.sin(t * 8 + idx) * 7;
+      [165, 240].forEach((offsetX, idx) => {
+        const dy = sy - 15 + Math.sin(t * 7 + idx) * 8;
         const deerArt = [
           ["        \\|/   ", COLORS.YELLOW],
           ["       (o_o)  ", COLORS.BROWN],
@@ -220,136 +141,165 @@
       });
     }
 
-    function spawnObstacle() {
-      const types = ["CLOUD", "METEOR", "TREE"];
-      const type = types[Math.floor(Math.random() * types.length)];
-      if (type === "TREE") {
-        obstacles.push({
-          type: "TREE",
-          x: WIDTH + 20,
-          y: 465,
-          w: 60,
-          h: 110,
-          speed: 4.5 + Math.min(score * 0.05, 4)
-        });
-      } else if (type === "CLOUD") {
-        obstacles.push({
-          type: "CLOUD",
-          x: WIDTH + 20,
-          y: 60 + Math.random() * 340,
-          w: 85,
-          h: 45,
-          speed: 4.2 + Math.min(score * 0.05, 4)
-        });
-      } else {
-        obstacles.push({
-          type: "METEOR",
-          x: WIDTH + 20,
-          y: 50 + Math.random() * 420,
-          w: 55,
-          h: 35,
-          speed: 5.5 + Math.min(score * 0.06, 4.5)
+    function spawnFirework(x, y) {
+      const colors = [COLORS.RED, COLORS.GREEN, COLORS.YELLOW, COLORS.CYAN, COLORS.PINK, COLORS.WHITE];
+      const mainCol = colors[Math.floor(Math.random() * colors.length)];
+      const chars = ['*', '+', '@', '#'];
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.2;
+        const speed = 1.5 + Math.random() * 4.5;
+        fireworks.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          col: Math.random() > 0.3 ? mainCol : colors[Math.floor(Math.random() * colors.length)],
+          char: chars[Math.floor(Math.random() * chars.length)],
+          life: 45 + Math.floor(Math.random() * 20)
         });
       }
     }
 
-    function drawObstacle(obs) {
-      if (obs.type === "CLOUD") {
-        const art = [
-          "   .--~~~--.   ",
-          ".-(  STORM  )-.",
-          "(_____________)",
-          "   / /   / /   "
-        ];
-        art.forEach((line, i) => {
-          drawText(line, obs.x, obs.y + i * 11, i === 3 ? COLORS.YELLOW : "#8fa3bf");
-        });
-      } else if (obs.type === "TREE") {
-        const art = [
-          "     /\\     ",
-          "    /  \\    ",
-          "   / ** \\   ",
-          "  /      \\  ",
-          " /  ****  \\ ",
-          "/__________\\",
-          "    ||||    ",
-          "    ||||    "
-        ];
-        art.forEach((line, i) => {
-          drawText(line, obs.x, obs.y + i * 13, i >= 6 ? COLORS.BROWN : COLORS.GREEN);
-        });
-      } else {
-        const art = [
-          "  .---.~~~",
-          " ( [X] )==",
-          "  '---'~~~"
-        ];
-        art.forEach((line, i) => {
-          drawText(line, obs.x, obs.y + i * 11, COLORS.RED);
-        });
+    function handlePointer(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const scaleX = WIDTH / rect.width;
+      const scaleY = HEIGHT / rect.height;
+      const x = (clientX - rect.left) * scaleX;
+      const y = (clientY - rect.top) * scaleY;
+      spawnFirework(x, y);
+    }
+
+    canvas.addEventListener("mousedown", handlePointer);
+    canvas.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      handlePointer(e);
+    }, { passive: false });
+
+    const startTime = performance.now();
+    let santaX = -320;
+    let frameCount = 0;
+    let autoFireworkDone = false;
+
+    function loop(now) {
+      const t = (now - startTime) / 1000.0;
+      frameCount++;
+
+      ctx.fillStyle = COLORS.BLACK;
+      ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+      // Bầu trời sao nhấp nháy
+      stars.forEach(s => {
+        if (Math.random() > 0.03) drawText(s.char, s.x, s.y, COLORS.GRAY);
+      });
+
+      drawMoon();
+      drawHills();
+
+      // Ông già Noel bay lượn sóng
+      santaX += 2.8;
+      const santaY = 340 + Math.sin(t * 2.2) * 35;
+      if (santaX > WIDTH + 60) {
+        santaX = -340;
+        autoFireworkDone = false;
       }
-    }
 
-    function checkCollision(obs) {
-      // Vùng va chạm gọn quanh xe trượt tuyết và tuần lộc
-      const playerBox = {
-        x: santaX + 15,
-        y: santaY - 25,
-        w: 255,
-        h: 65
-      };
-      return (
-        playerBox.x < obs.x + obs.w - 10 &&
-        playerBox.x + playerBox.w > obs.x + 10 &&
-        playerBox.y < obs.y + obs.h - 8 &&
-        playerBox.y + playerBox.h > obs.y + 8
-      );
-    }
+      // Tự bắn 1 chùm pháo hoa chào mừng khi bay qua giữa màn hình
+      if (santaX > 120 && !autoFireworkDone) {
+        spawnFirework(240, 200);
+        spawnFirework(340, 170);
+        autoFireworkDone = true;
+      }
 
-    function resetGame() {
-      santaY = 260;
-      obstacles = [];
-      diepPhiTrails = [];
-      sparkles = [];
-      score = 0;
-      frameCount = 0;
-      isGameOver = false;
-    }
-
-    // Điều khiển nút bấm (Cảm ứng + Chuột)
-    const btnUp = document.getElementById("btnUp");
-    const btnDown = document.getElementById("btnDown");
-
-    function bindButton(btn, setFlag) {
-      const start = (e) => {
-        e.preventDefault();
-        if (isGameOver) {
-          resetGame();
-          return;
+      // Tỏa chữ DIEP PHI lấp lánh phía sau xe trượt tuyết
+      if (santaX > -120 && santaX < WIDTH + 40) {
+        if (frameCount % 18 === 0) {
+          const trailColors = [COLORS.YELLOW, COLORS.CYAN, COLORS.PINK, COLORS.GREEN, COLORS.WHITE];
+          diepPhiTrails.push({
+            text: "DIEP PHI",
+            x: santaX - 15,
+            y: santaY + 20 + (Math.random() * 24 - 12),
+            vx: -1.4 - Math.random() * 0.8,
+            vy: (Math.random() - 0.5) * 0.6,
+            alpha: 1.0,
+            color: trailColors[Math.floor(Math.random() * trailColors.length)]
+          });
         }
-        setFlag(true);
-        btn.classList.add("active");
-      };
-      const end = (e) => {
-        e.preventDefault();
-        setFlag(false);
-        btn.classList.remove("active");
-      };
-      btn.addEventListener("mousedown", start);
-      btn.addEventListener("mouseup", end);
-      btn.addEventListener("mouseleave", end);
-      btn.addEventListener("touchstart", start, { passive: false });
-      btn.addEventListener("touchend", end, { passive: false });
-    }
 
-    bindButton(btnUp, (val) => (moveUp = val));
-    bindButton(btnDown, (val) => (moveDown = val));
+        // Hạt bụi phép lấp lánh đi kèm
+        for (let i = 0; i < 2; i++) {
+          sparkles.push({
+            x: santaX + Math.random() * 240,
+            y: santaY - 10 + Math.random() * 45,
+            vx: -1.2 - Math.random() * 1.5,
+            vy: (Math.random() - 0.5) * 1.2,
+            life: 35
+          });
+        }
 
-    // Điều khiển bàn phím
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
-        if (isGameOver) resetGame();
-        moveUp = true;
-        btnUp.classList.add("active");
+        // Thả hộp quà rơi xuống đồi tuyết
+        if (Math.random() < 0.04) {
+          const pCols = [COLORS.RED, COLORS.GREEN, COLORS.CYAN, COLORS.YELLOW];
+          presents.push({ x: santaX + 40, y: santaY + 35, col: pCols[Math.floor(Math.random() * 4)] });
+        }
       }
-      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+
+      // Vẽ quà rơi
+      presents = presents.filter(p => {
+        p.y += 2.0;
+        drawText("[#]", p.x, p.y, p.col);
+        return p.y < 690;
+      });
+
+      // Vẽ dòng chữ DIEP PHI lấp lánh
+      diepPhiTrails = diepPhiTrails.filter(item => {
+        item.x += item.vx;
+        item.y += item.vy;
+        item.alpha -= 0.009;
+        if (item.alpha > 0) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, item.alpha);
+          const isSparkle = Math.random() > 0.25;
+          const displayCol = isSparkle ? item.color : COLORS.WHITE;
+          const starChar = Math.random() > 0.5 ? "*" : "+";
+          drawText(`${starChar} ${item.text} ${starChar}`, item.x, item.y, displayCol, "bold 14px Consolas, monospace");
+          ctx.restore();
+        }
+        return item.alpha > 0 && item.x > -120;
+      });
+
+      // Vẽ hạt bụi lấp lánh
+      sparkles = sparkles.filter(sp => {
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life -= 1;
+        drawText(sp.life > 16 ? "*" : ".", sp.x, sp.y, Math.random() > 0.3 ? COLORS.YELLOW : COLORS.WHITE);
+        return sp.life > 0;
+      });
+
+      // Vẽ pháo hoa (tự động + khi chạm màn hình)
+      fireworks = fireworks.filter(fw => {
+        fw.x += fw.vx;
+        fw.y += fw.vy;
+        fw.vy += 0.07;
+        fw.vx *= 0.98;
+        fw.life -= 1;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fw.life / 50);
+        drawText(fw.char, fw.x, fw.y, fw.col, "bold 13px Consolas, monospace");
+        ctx.restore();
+        return fw.life > 0;
+      });
+
+      // Vẽ ông già Noel & tuần lộc
+      drawSantaAndReindeer(santaX, santaY, t);
+
+      // Chữ MERRY CHRISTMAS 2026
+      const msg = "M E R R Y   C H R I S T M A S   2 0 2 6";
+      const visibleLen = Math.floor(Math.min(msg.length, Math.max(0, (t - 1.0) * 14)));
+      for (let i = 0; i < visibleLen; i++) {
+        drawText(msg[i], 140 + i * 8, 635, i % 2 === 0 ? COLORS.RED : COLORS.GREEN, "bold 12px Consolas, monospace");
+      }
+
+      // Dòng hướng dẫn nhỏ phía dưới cùng
