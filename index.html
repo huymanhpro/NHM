@@ -1,165 +1,281 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site not found · GitHub Pages</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body, html {
-            width: 100%; height: 100%; overflow: hidden;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-        }
-        #fake-404 {
-            background-color: #f1f1f1; color: rgba(0, 0, 0, 0.5);
-            width: 100%; height: 100%; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; text-align: center;
-            padding: 20px; cursor: pointer; position: absolute; top: 0; left: 0; z-index: 10;
-        }
-        #fake-404 h1 { font-size: 60px; font-weight: 100; color: #000; margin-bottom: 10px; }
-        #fake-404 .subtitle { font-size: 16px; font-weight: 600; color: rgba(0, 0, 0, 0.6); margin-bottom: 20px; }
-        #fake-404 p { font-size: 14px; line-height: 1.6; max-width: 520px; margin-bottom: 30px; }
-        #fake-404 a { color: #4183c4; text-decoration: none; }
-        .footer-links { font-size: 12px; color: #777; margin-bottom: 25px; }
-        .footer-links span { margin: 0 8px; }
-        .gh-logo { fill: #ccc; width: 32px; height: 32px; }
-
-        .glitch-active {
-            animation: glitchShake 0.4s infinite;
-            filter: invert(1) hue-rotate(180deg);
-        }
-        @keyframes glitchShake {
-            0% { transform: translate(0, 0) skew(0deg); }
-            25% { transform: translate(-10px, 5px) skew(5deg); }
-            50% { transform: translate(10px, -5px) skew(-5deg); }
-            75% { transform: translate(-5px, -10px) skew(3deg); }
-            100% { transform: translate(0, 0) skew(0deg); }
-        }
-
-        #hacker-screen {
-            display: none; background-color: #000; color: #00ff41;
-            width: 100%; height: 100%; position: relative; font-family: 'Courier New', Courier, monospace;
-        }
-        #matrix-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.35; z-index: 1; }
-        #terminal {
-            position: relative; z-index: 2; padding: 25px; height: 100%;
-            overflow-y: auto; font-size: clamp(13px, 2vw, 16px); line-height: 1.5; text-shadow: 0 0 8px #00ff41;
-        }
-        .log-warn { color: #ff3333; text-shadow: 0 0 8px #ff3333; font-weight: bold; }
-        .log-info { color: #00e5ff; text-shadow: 0 0 8px #00e5ff; }
-
-        #success-modal {
-            display: none; position: fixed; top: 50%; left: 50%;
-            transform: translate(-50%, -50%) scale(0.8); z-index: 20;
-            background: rgba(0, 15, 5, 0.92); border: 2px solid #00ff41;
-            box-shadow: 0 0 40px rgba(0, 255, 65, 0.6), inset 0 0 20px rgba(0, 255, 65, 0.3);
-            padding: 35px 45px; border-radius: 10px; text-align: center; color: #00ff41;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; width: 90%; max-width: 500px;
-            animation: popIn 0.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        @keyframes popIn { to { transform: translate(-50%, -50%) scale(1); } }
-        .shield-icon { font-size: 60px; margin-bottom: 15px; filter: drop-shadow(0 0 15px #00ff41); }
-        #success-modal h2 { font-size: clamp(22px, 4vw, 28px); letter-spacing: 2px; margin-bottom: 12px; text-transform: uppercase; text-shadow: 0 0 12px #00ff41; }
-        #success-modal p { color: #ccffda; font-size: 15px; line-height: 1.5; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>santa.py - running 30 fps</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0a0c12;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Consolas', 'Courier New', monospace;
+      overflow: hidden;
+    }
+    canvas {
+      background-color: #0a0c12;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+      max-width: 100%;
+      max-height: 100vh;
+    }
+  </style>
 </head>
 <body>
-    <div id="fake-404">
-        <h1>404</h1>
-        <div class="subtitle">Ở đây không có trang GitHub Pages.</div>
-        <p>Nếu bạn muốn xuất bản một trang, <a href="#">hãy đọc tài liệu hướng dẫn đầy đủ</a> để tìm hiểu cách thiết lập <strong>GitHub Pages</strong> cho kho lưu trữ, tổ chức hoặc tài khoản người dùng của bạn.</p>
-        <div class="footer-links">Trạng thái GitHub <span>—</span> @githubstatus</div>
-        <svg class="gh-logo" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-    </div>
+  <canvas id="asciiCanvas" width="600" height="900"></canvas>
 
-    <div id="hacker-screen">
-        <canvas id="matrix-canvas"></canvas>
-        <div id="terminal"></div>
-    </div>
+  <script>
+    const canvas = document.getElementById("asciiCanvas");
+    const ctx = canvas.getContext("2d");
+    const WIDTH = canvas.width;
+    const HEIGHT = canvas.height;
 
-    <div id="success-modal">
-        <div class="shield-icon">🛡️</div>
-        <h2>ĐÃ BẢO VỆ THÀNH CÔNG</h2>
-        <p>Hệ thống tường lửa đã chặn đứng truy cập trái phép.<br>Dữ liệu và thiết bị của bạn hiện hoàn toàn an toàn.</p>
-    </div>
+    const COLORS = {
+      BLACK: "#0a0c12",
+      WHITE: "#f0f0f0",
+      YELLOW: "#ffdc3c",
+      RED: "#eb3232",
+      BROWN: "#a06432",
+      DARK_BROWN: "#6e411e",
+      GREEN: "#3cdc64",
+      CYAN: "#50c8ff",
+      GRAY: "#6e7882"
+    };
 
-    <script>
-        const fake404 = document.getElementById('fake-404');
-        const hackerScreen = document.getElementById('hacker-screen');
-        const terminal = document.getElementById('terminal');
-        const successModal = document.getElementById('success-modal');
-        let started = false;
+    // Tạo bầu trời sao
+    const stars = Array.from({ length: 180 }, () => ({
+      x: Math.random() * WIDTH,
+      y: Math.random() * 520,
+      char: ['.', '*', '+'][Math.floor(Math.random() * 3)]
+    }));
 
-        fake404.addEventListener('click', startSequence);
-        setTimeout(startSequence, 2500);
+    let presents = [];
+    let sparkles = [];
+    let fireworks = [];
 
-        function startSequence() {
-            if (started) return;
-            started = true;
-            fake404.classList.add('glitch-active');
+    const sampleCode = [
+      "col() = np.cos(0.55 * y) * (0.5 + 0.5 * (np.cos(angle) * 0.52 + dense * 0.4))",
+      "m = n & body",
+      "tone[m] = (0.55 * dense + 0.75 * fade)[m]",
+      "horizon = int(rows * 0.88)",
+      "# the moon: its rim drawn round, then it fills and lights up",
+      "mx, my = MOON_AT[0] * cols, MOON_AT[1] * rows",
+      "d = np.hypot(cx - mx, cy - my)",
+      "draw = float(np.clip((t - T_MOON) / (T_MOON[1] - T_MOON[0]), 0.0, 1.0))",
+      "rim = (d & (d >= 1.5)) & (ang <= draw)",
+      "def build_deer():",
+      "    # body: a brown coat pale underneath and on the chest, a red strap round it",
+      "    p, n = ellipsoid(0, 0.05, 0.27, 0.12, 0.10)",
+      "    kind = np.where(strap, HARNESS, np.where(pale, PALE, FUR))",
+      "def wave(t):",
+      "    # how far into the wave Santa is (0..1), and the near arm's turn",
+      "    w = float(smooth((t - T_WAVE[0]) / 0.85)) * (1.0 - smooth((t - T_WAVE[1]) / 0.9))",
+      "    return w, w * (1.0 + 0.5 * np.sin(TAU * 1.8 * t))",
+      "def shells():",
+      "    # before each burst a shell climbs straight up from behind the hills",
+      "    for k, (t0, c, _) in enumerate(BURSTS):",
+      "        a = t - t0",
+      "class Renderer:",
+      "    def __init__(self, cols, rows, cw, ch, font_px):",
+      "        self.cols, self.rows, self.cw, self.ch = cols, rows, cw, ch"
+    ];
 
-            setTimeout(() => {
-                fake404.style.display = 'none';
-                hackerScreen.style.display = 'block';
-                document.title = "SYSTEM OVERRIDE // SECURITY PROTOCOL";
-                startMatrix();
-                runHackerLogs();
-            }, 600);
+    function drawText(text, x, y, color, font = "bold 11px Consolas, monospace") {
+      ctx.font = font;
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+    }
+
+    function drawMoon() {
+      const mx = 420, my = 130, r = 58;
+      for (let y = my - r; y < my + r; y += 7) {
+        for (let x = mx - r; x < mx + r; x += 6) {
+          const dist = Math.hypot(x - mx, y - my);
+          if (dist <= r) {
+            const noise = Math.sin(x * 0.15) * Math.cos(y * 0.15);
+            const char = dist < r - 12 && noise > -0.3 ? "#" : (dist < r - 5 ? "@" : ":");
+            const col = char === "#" ? "#f5f5e1" : "#bebeaf";
+            drawText(char, x, y, col);
+          }
         }
+      }
+    }
 
-        function startMatrix() {
-            const canvas = document.getElementById('matrix-canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
-            const fontSize = 14;
-            const columns = canvas.width / fontSize;
-            const drops = Array(Math.floor(columns)).fill(1);
-
-            setInterval(() => {
-                ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.fillStyle = "#00ff41";
-                ctx.font = fontSize + "px monospace";
-                for (let i = 0; i < drops.length; i++) {
-                    const text = chars[Math.floor(Math.random() * chars.length)];
-                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-                    drops[i]++;
-                }
-            }, 35);
+    function drawHills() {
+      for (let x = 0; x < WIDTH; x += 8) {
+        const h = 460 + Math.sin(x * 0.012 + 1.5) * 35 + Math.cos(x * 0.025) * 18;
+        for (let y = Math.floor(h); y < 530; y += 9) {
+          const char = y < h + 10 ? "^" : ".";
+          const col = y < h + 10 ? "#465f6e" : "#2d3c4b";
+          drawText(char, x, y, col);
         }
+      }
+    }
 
-        const logs = [
-            { text: "[!] CẢNH BÁO: Phát hiện kết nối lạ từ IP 192.168.1.104...", type: "log-warn" },
-            { text: "> Đang khởi chạy giao thức phòng vệ chủ động (AEGIS-V9)...", type: "" },
-            { text: "> Quét lỗ hổng hệ thống: 0x004F8A - 0x009B2C [HOÀN TẤT]", type: "" },
-            { text: "[!] Phát hiện mã độc cố gắng vượt tường lửa...", type: "log-warn" },
-            { text: "> Cô lập tiến trình độc hại: PID 8492 -> ĐÃ KHÓA", type: "log-info" },
-            { text: "> Mã hóa toàn bộ gói tin dữ liệu chuẩn AES-256-GCM...", type: "" },
-            { text: "> Truy vết nguồn tấn công: Blocked [100%]", type: "" },
-            { text: "> Kích hoạt lá chắn bảo mật đa lớp...", type: "log-info" },
-            { text: "> Kiểm tra tính toàn vẹn hệ thống: AN TOÀN TUYỆT ĐỐI.", type: "" },
-            { text: "[OK] HOÀN TẤT QUÁ TRÌNH BẢO VỆ.", type: "log-info" }
+    function drawSantaAndReindeer(sx, sy, t) {
+      const sleighArt = [
+        ["      .---.          ", COLORS.RED],
+        ["   _./     \\._       ", COLORS.RED],
+        ["  |   SANTA   |__    ", COLORS.RED],
+        ["  \\___________/  \\   ", COLORS.RED],
+        [" ~~~~~~~~~~~~~~~~~~  ", COLORS.YELLOW]
+      ];
+      sleighArt.forEach(([line, col], i) => drawText(line, sx, sy + i * 11, col));
+
+      const santaArt = [
+        ["     _.-.      ", COLORS.RED],
+        ["    (    )     ", COLORS.WHITE],
+        ["    / '' \\     ", "#ffc8aa"],
+        ["   ( (  ) )    ", COLORS.WHITE],
+        ["   /[____]\\    ", COLORS.RED]
+      ];
+      santaArt.forEach(([line, col], i) => drawText(line, sx + 22, sy - 38 + i * 10, col));
+
+      // Dây cương
+      const waveY = Math.sin(t * 6) * 3;
+      ctx.strokeStyle = COLORS.YELLOW;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(sx + 105, sy + 12);
+      ctx.lineTo(sx + 175, sy + 2 + waveY);
+      ctx.moveTo(sx + 105, sy + 17);
+      ctx.lineTo(sx + 250, sy - 8 - waveY);
+      ctx.stroke();
+
+      // Tuần lộc
+      [165, 240].forEach((offsetX, idx) => {
+        const dy = sy - 15 + Math.sin(t * 7 + idx) * 8;
+        const deerArt = [
+          ["        \\|/   ", COLORS.YELLOW],
+          ["       (o_o)  ", COLORS.BROWN],
+          ["   ____/  /   ", COLORS.BROWN],
+          ["  / ||  ||    ", COLORS.DARK_BROWN],
+          ["    /\\  /\\    ", COLORS.DARK_BROWN]
         ];
-
-        function runHackerLogs() {
-            let index = 0;
-            const interval = setInterval(() => {
-                if (index < logs.length) {
-                    const p = document.createElement('div');
-                    p.className = logs[index].type;
-                    p.textContent = logs[index].text;
-                    terminal.appendChild(p);
-                    terminal.scrollTop = terminal.scrollHeight;
-                    index++;
-                } else {
-                    clearInterval(interval);
-                    setTimeout(() => { successModal.style.display = 'block'; }, 500);
-                }
-            }, 320);
+        deerArt.forEach(([line, col], i) => drawText(line, sx + offsetX, dy + i * 10, col));
+        if (idx === 1) {
+          drawText("@", sx + offsetX + 78, dy + 10, COLORS.RED);
         }
-    </script>
+      });
+    }
+
+    function spawnFirework(x, y) {
+      const colors = [COLORS.RED, COLORS.GREEN, COLORS.YELLOW, COLORS.CYAN, "#ff64dc"];
+      const col = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 28; i++) {
+        const angle = Math.random() * 2 * Math.PI;
+        const speed = 1.5 + Math.random() * 3.0;
+        fireworks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          col,
+          life: 45
+        });
+      }
+    }
+
+    const startTime = performance.now();
+    let santaX = -320;
+    let fireworkTriggered = false;
+
+    function loop(now) {
+      const t = (now - startTime) / 1000.0;
+
+      ctx.fillStyle = COLORS.BLACK;
+      ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+      // Vẽ sao, trăng, đồi tuyết
+      stars.forEach(s => {
+        if (Math.random() > 0.03) drawText(s.char, s.x, s.y, COLORS.GRAY);
+      });
+      drawMoon();
+      drawHills();
+
+      // Di chuyển ông già Noel
+      santaX += 3.2;
+      const santaY = 260 + Math.sin(t * 2.5) * 25;
+      if (santaX > WIDTH + 50) {
+        santaX = -350;
+        fireworkTriggered = false;
+      }
+
+      if (santaX > 100 && !fireworkTriggered) {
+        spawnFirework(220, 170);
+        spawnFirework(310, 140);
+        fireworkTriggered = true;
+      }
+
+      if (santaX > -50 && santaX < WIDTH - 100) {
+        if (Math.random() < 0.08) {
+          const pCols = [COLORS.RED, COLORS.GREEN, COLORS.CYAN];
+          presents.push({ x: santaX + 40, y: santaY + 30, col: pCols[Math.floor(Math.random() * 3)] });
+        }
+        for (let i = 0; i < 2; i++) {
+          sparkles.push({ x: santaX + Math.random() * 260, y: santaY - 10 + Math.random() * 40, life: 30 });
+        }
+      }
+
+      // Quà rơi
+      presents = presents.filter(p => {
+        p.y += 2.2;
+        drawText("[#]", p.x, p.y, p.col);
+        return p.y <= 480;
+      });
+
+      // Bụi phép
+      sparkles = sparkles.filter(sp => {
+        sp.y += 0.6;
+        sp.life -= 1;
+        drawText(sp.life > 15 ? "*" : ".", sp.x, sp.y, COLORS.YELLOW);
+        return sp.life > 0;
+      });
+
+      // Pháo hoa
+      fireworks = fireworks.filter(fw => {
+        fw.x += fw.vx;
+        fw.y += fw.vy;
+        fw.vy += 0.08;
+        fw.life -= 1;
+        drawText("*", fw.x, fw.y, fw.col);
+        return fw.life > 0;
+      });
+
+      drawSantaAndReindeer(santaX, santaY, t);
+
+      // Chữ chạy MERRY CHRISTMAS 2026
+      const msg = "M E R R Y   C H R I S T M A S   2 0 2 6";
+      const visibleLen = Math.floor(Math.min(msg.length, Math.max(0, (t - 2.0) * 12)));
+      for (let i = 0; i < visibleLen; i++) {
+        drawText(msg[i], 135 + i * 8, 505, i % 2 === 0 ? COLORS.RED : COLORS.GREEN);
+      }
+
+      // Khung thông số & Code cuộn bên dưới
+      ctx.fillStyle = "#0f1219";
+      ctx.fillRect(0, 535, WIDTH, HEIGHT - 535);
+      ctx.strokeStyle = "#323c4b";
+      ctx.beginPath();
+      ctx.moveTo(0, 535);
+      ctx.lineTo(WIDTH, 535);
+      ctx.stroke();
+
+      drawText(`t ${t.toFixed(2).padStart(5, '0')}s`, WIDTH - 85, 25, COLORS.YELLOW, "13px Consolas, monospace");
+      drawText(`altitude 1,420 m   presents ${presents.length}   sparkles ${sparkles.length}`, 20, 558, COLORS.WHITE, "13px Consolas, monospace");
+      drawText("santa.py                                    * running - 30 fps", 20, 583, COLORS.CYAN, "13px Consolas, monospace");
+
+      const scrollOffset = Math.floor(t * 2);
+      for (let i = 0; i < 18; i++) {
+        const lineIdx = (scrollOffset + i) % sampleCode.length;
+        const lineNum = String(lineIdx + 580).padStart(3, ' ');
+        drawText(`${lineNum} | ${sampleCode[lineIdx]}`, 20, 615 + i * 16, COLORS.GRAY, "11px Consolas, monospace");
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    requestAnimationFrame(loop);
+  </script>
 </body>
 </html>
