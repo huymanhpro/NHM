@@ -3,213 +3,311 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NHM AI - Trợ lý thông minh</title>
-    <script src="https://jsdelivr.net"></script>
+    <title>🎄 Giáng Sinh Lấp Lánh - Món Quà Bí Mật</title>
     <style>
-        :root {
-            --bg-color: #131314;
-            --chat-bg: #1e1f20;
-            --user-msg: #2b5278;
-            --ai-msg: #282a2c;
-            --text-color: #e3e3e3;
-            --accent: #4da6ff;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; height: 100vh; }
-        
-        /* Header NHM */
-        header {
-            background-color: var(--chat-bg);
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #333;
-        }
-        .brand {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            background: linear-gradient(90deg, #4da6ff, #a64dff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .api-btn {
-            background: #333;
-            color: #fff;
-            border: 1px solid #555;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        .api-btn:hover { background: #444; }
-
-        /* Khung chat */
-        #chat-box {
-            flex: 1;
-            overflow-y: auto;
-            padding: 20px;
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body {
+            height: 100vh;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            max-width: 900px;
-            width: 100%;
-            margin: 0 auto;
-        }
-        .message {
-            max-width: 80%;
-            padding: 12px 16px;
-            border-radius: 12px;
-            line-height: 1.5;
-            word-wrap: break-word;
-        }
-        .user {
-            background-color: var(--user-msg);
-            align-self: flex-end;
-            border-bottom-right-radius: 2px;
-        }
-        .ai {
-            background-color: var(--ai-msg);
-            align-self: flex-start;
-            border-bottom-left-radius: 2px;
-        }
-        .ai pre { background: #111; padding: 10px; border-radius: 6px; overflow-x: auto; margin: 8px 0; }
-        .ai code { font-family: monospace; color: #79c0ff; }
-
-        /* Khung nhập liệu */
-        .input-area {
-            background-color: var(--chat-bg);
-            padding: 15px;
-            border-top: 1px solid #333;
-        }
-        .input-container {
-            max-width: 900px;
-            margin: 0 auto;
-            display: flex;
-            gap: 10px;
-        }
-        input[type="text"] {
-            flex: 1;
-            padding: 12px 16px;
-            border-radius: 24px;
-            border: 1px solid #444;
-            background: #131314;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at bottom, #1b2735 0%, #090a0f 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: #fff;
-            font-size: 15px;
-            outline: none;
+            position: relative;
         }
-        input[type="text"]:focus { border-color: var(--accent); }
-        button#send-btn {
-            background: var(--accent);
-            color: #000;
-            font-weight: bold;
-            border: none;
-            padding: 0 22px;
+
+        /* Canvas tuyết rơi & pháo hoa */
+        #bgCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Dây đèn nháy phía trên */
+        .lights {
+            position: fixed;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .bulb {
+            width: 16px; height: 26px;
+            border-radius: 50%;
+            animation: glow 1.5s infinite alternate;
+        }
+        .bulb:nth-child(4n+1) { background: #ff3b3b; box-shadow: 0 0 20px #ff3b3b; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #ffdf40; box-shadow: 0 0 20px #ffdf40; animation-delay: 0.4s; }
+        .bulb:nth-child(4n+3) { background: #2ecc71; box-shadow: 0 0 20px #2ecc71; animation-delay: 0.8s; }
+        .bulb:nth-child(4n+4) { background: #3498db; box-shadow: 0 0 20px #3498db; animation-delay: 1.2s; }
+
+        @keyframes glow {
+            from { opacity: 0.4; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Thẻ chính giữa màn hình */
+        .card {
+            z-index: 3;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 24px;
-            cursor: pointer;
-            font-size: 15px;
+            padding: 35px 30px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 215, 0, 0.1);
+            transition: transform 0.3s ease;
         }
-        button#send-btn:disabled { background: #555; cursor: not-allowed; }
+
+        .title {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, #ffd700, #ff6b6b, #ffd700);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #d0d8e8;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        /* Hộp quà tương tác (Bấm 3 lần) */
+        .gift-box {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 85px;
+            filter: drop-shadow(0 0 25px rgba(255, 75, 75, 0.6));
+            transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .gift-box:active { transform: scale(0.88) !important; }
+        .shake { animation: shake 0.4s ease !important; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg) scale(1.1); }
+            25% { transform: rotate(-12deg) scale(1.15); }
+            50% { transform: rotate(12deg) scale(1.15); }
+            75% { transform: rotate(-8deg) scale(1.1); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        /* Thanh tiến trình 3 lần bấm */
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .dot {
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            background: #ffd700;
+            box-shadow: 0 0 15px #ffd700;
+            transform: scale(1.2);
+        }
+
+        .hint {
+            font-size: 13px;
+            color: #ffdf6b;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Khung Logo Huy Hiệu xuất hiện sau 3 lần bấm */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 17, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        .modal.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .badge-wrapper {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: scale(0.3) rotate(-15deg);
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .modal.show .badge-wrapper {
+            transform: scale(1) rotate(0deg);
+        }
+
+        /* Vòng hào quang xoay quanh logo */
+        .badge-ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #ff2a2a, #ffd700, #2ecc71, #ffd700, #ff2a2a);
+            animation: spin 6s linear infinite;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.7);
+        }
+        .badge-ring::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            background: #141a29;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Ảnh nhân vật lồng tròn kiểu Logo */
+        .avatar-frame {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #fff;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+            z-index: 2;
+            background: #b31217;
+        }
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        /* Dải ruy băng logo phía dưới ảnh */
+        .ribbon {
+            position: absolute;
+            bottom: -14px;
+            z-index: 3;
+            background: linear-gradient(90deg, #b31217, #e52d27, #b31217);
+            color: #ffd700;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 8px 26px;
+            border-radius: 30px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .wish-text {
+            margin-top: 38px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .wish-text h2 {
+            font-size: 26px;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            margin-bottom: 8px;
+        }
+        .wish-text p {
+            color: #e0e6f0;
+            font-size: 16px;
+        }
+
+        .close-btn {
+            margin-top: 25px;
+            padding: 10px 26px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .close-btn:hover { background: rgba(255,255,255,0.25); }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="brand">NHM AI</div>
-        <button class="api-btn" onclick="setApiKey()">⚙️ Cài đặt API Key</button>
-    </header>
+    <canvas id="bgCanvas"></canvas>
 
-    <div id="chat-box">
-        <div class="message ai">Xin chào! Tôi là <b>NHM AI</b>. Bạn cần tôi giúp gì hôm nay?</div>
-    </div>
+    <!-- Dây đèn Giáng sinh nhấp nháy -->
+    <div class="lights" id="lights"></div>
 
-    <div class="input-area">
-        <div class="input-container">
-            <input type="text" id="user-input" placeholder="Nhập câu hỏi cho NHM AI..." onkeypress="handleKeyPress(event)">
-            <button id="send-btn" onclick="sendMessage()">Gửi</button>
+    <!-- Giao diện chính -->
+    <div class="card">
+        <div class="title">✨ MERRY CHRISTMAS ✨</div>
+        <div class="subtitle">Có một điều bất ngờ đặc biệt đang ẩn giấu bên trong hộp quà Giáng sinh này!</div>
+
+        <div class="gift-box" id="giftBox" title="Chạm vào hộp quà">🎁</div>
+
+        <div class="dots">
+            <div class="dot" id="dot1"></div>
+            <div class="dot" id="dot2"></div>
+            <div class="dot" id="dot3"></div>
         </div>
+        <div class="hint" id="hintText">Chạm 3 lần vào hộp quà để mở (0/3)</div>
     </div>
 
-    <script>
-        let API_KEY = localStorage.getItem("nhm_gemini_key") || "";
-        let chatHistory = [];
+    <!-- Khung Logo xuất hiện khi bấm đủ 3 lần -->
+    <div class="modal" id="surpriseModal">
+        <div class="badge-wrapper">
+            <div class="badge-ring"></div>
+            <div class="avatar-frame">
+                <!-- Đảm bảo bạn đã upload ảnh tên santa.png lên cùng thư mục GitHub -->
+                <img src="santa.png" alt="Santa Claus">
+            </div>
+            <div class="ribbon">🎅 Santa Edition 2026 🎄</div>
+        </div>
 
-        window.onload = () => {
-            if (!API_KEY) {
-                setApiKey();
-            }
-        };
+        <div class="wish-text">
+            <h2>Ho! Ho! Ho! Giáng Sinh Vui Vẻ!</h2>
+            <p>Chúc bạn một mùa Noel thật ấm áp, rực rỡ và tràn ngập tiếng cười! ✨</p>
+        </div>
 
-        function setApiKey() {
-            const key = prompt("Nhập Google Gemini API Key của bạn (Key chỉ lưu trên trình duyệt của bạn):", API_KEY);
-            if (key !== null && key.trim() !== "") {
-                API_KEY = key.trim();
-                localStorage.setItem("nhm_gemini_key", API_KEY);
-                alert("Đã lưu API Key thành công!");
-            }
-        }
-
-        function handleKeyPress(e) {
-            if (e.key === "Enter") sendMessage();
-        }
-
-        function appendMessage(text, sender) {
-            const chatBox = document.getElementById("chat-box");
-            const msgDiv = document.createElement("div");
-            msgDiv.className = `message ${sender}`;
-            msgDiv.innerHTML = sender === "ai" ? marked.parse(text) : text;
-            chatBox.appendChild(msgDiv);
-            chatBox.scrollTop = chatBox.scrollHeight;
-            return msgDiv;
-        }
-
-        async function sendMessage() {
-            const input = document.getElementById("user-input");
-            const sendBtn = document.getElementById("send-btn");
-            const text = input.value.trim();
-
-            if (!text) return;
-            if (!API_KEY) {
-                alert("Vui lòng nhấn 'Cài đặt API Key' ở góc phải trên trước!");
-                setApiKey();
-                return;
-            }
-
-            appendMessage(text, "user");
-            input.value = "";
-            sendBtn.disabled = true;
-
-            chatHistory.push({ role: "user", parts: [{ text: text }] });
-            const loadingMsg = appendMessage("<i>NHM AI đang suy nghĩ...</i>", "ai");
-
-            try {
-                const response = await fetch(`https://googleapis.com{API_KEY}`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        systemInstruction: {
-                            parts: [{ text: "Bạn là trợ lý ảo thông minh tên là NHM AI. Hãy trả lời thân thiện, chính xác bằng tiếng Việt." }]
-                        },
-                        contents: chatHistory
-                    })
-                });
-
-                const data = await response.json();
-                if (data.error) throw new Error(data.error.message);
-
-                const aiReply = data.candidates[0].content.parts[0].text;
-                loadingMsg.innerHTML = marked.parse(aiReply);
-                chatHistory.push({ role: "model", parts: [{ text: aiReply }] });
-
-            } catch (error) {
-                loadingMsg.innerHTML = `<span style="color:#ff6b6b;">Lỗi: ${error.message}</span>`;
-                chatHistory.pop();
-            } finally {
-                sendBtn.disabled = false;
-                input.focus();
-            }
-        }
-    </script>
-</body>
-</html>
